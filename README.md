@@ -1,3 +1,8 @@
+![Language](https://img.shields.io/badge/HDL-SystemVerilog-blue)
+![Lint](https://img.shields.io/badge/Lint-Passed-brightgreen)
+![Regression](https://img.shields.io/badge/Regression-100%2F100-brightgreen)
+![Coverage](https://img.shields.io/badge/Request_Coverage-100%25-brightgreen)
+
 # 4-Port Packet Router – ASIC Design & Verification
 
 ## Project Overview
@@ -5,6 +10,21 @@
 A 4-port packet router developed in SystemVerilog, targeting a complete ASIC RTL-to-GDSII design flow using open-source EDA tools.
 
 The project focuses on RTL design, functional verification, logic synthesis and physical implementation.
+
+## Round-Robin Arbiter Architecture
+
+```mermaid
+flowchart TD
+    R["req[3:0]"] --> L[Round-Robin Selection Logic]
+    P[Priority Pointer Register] --> L
+    L --> M[Grant Selection]
+    K[Grant Lock Register] --> M
+    M --> G["grant[3:0]"]
+    G --> C[Transfer Control]
+    RD[ready] --> C
+    C --> P
+    C --> K
+```
 
 ## Current Implementation
 
