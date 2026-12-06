@@ -11,44 +11,13 @@ A 4-port packet router developed in SystemVerilog, targeting a complete ASIC RTL
 
 The project focuses on RTL design, functional verification, logic synthesis and physical implementation.
 
-## Round-Robin Arbiter Architecture
+<h2>Round-Robin Arbiter Architecture</h2>
 
-
-```mermaid
-flowchart LR
-    REQ["req[3:0]"]
-    READY["ready"]
-    GRANT["grant[3:0]"]
-
-    subgraph DUT["Round-Robin Arbiter"]
-        direction TB
-
-        SEL["Round-Robin Selection"]
-        MUX["Grant MUX"]
-        CTRL["State Update Logic"]
-        PTR["Priority Pointer Register"]
-        LOCK["Grant Lock Registers"]
-
-        SEL --> MUX
-        MUX --> CTRL
-        CTRL --> PTR
-        CTRL --> LOCK
-        PTR --> SEL
-        LOCK --> MUX
-    end
-
-    REQ --> SEL
-    READY --> CTRL
-    MUX --> GRANT
-
-    classDef comb fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef reg fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef ctrl fill:#fef3c7,stroke:#d97706,color:#78350f
-
-    class SEL,MUX comb
-    class PTR,LOCK reg
-    class CTRL ctrl
-```
+<p align="center">
+  <img src="docs/images/round_robin_arbiter.png"
+       width="850"
+       alt="Round-Robin Arbiter Architecture">
+</p>
 
 ## Current Implementation
 
