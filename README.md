@@ -13,17 +13,41 @@ The project focuses on RTL design, functional verification, logic synthesis and 
 
 ## Round-Robin Arbiter Architecture
 
+
 ```mermaid
-flowchart TD
-    R["req[3:0]"] --> L[Round-Robin Selection Logic]
-    P[Priority Pointer Register] --> L
-    L --> M[Grant Selection]
-    K[Grant Lock Register] --> M
-    M --> G["grant[3:0]"]
-    G --> C[Transfer Control]
-    RD[ready] --> C
-    C --> P
-    C --> K
+flowchart LR
+    REQ["req[3:0]"]
+    READY["ready"]
+    GRANT["grant[3:0]"]
+
+    subgraph DUT["Round-Robin Arbiter"]
+        direction TB
+
+        SEL["Round-Robin Selection"]
+        MUX["Grant MUX"]
+        CTRL["State Update Logic"]
+        PTR["Priority Pointer Register"]
+        LOCK["Grant Lock Registers"]
+
+        SEL --> MUX
+        MUX --> CTRL
+        CTRL --> PTR
+        CTRL --> LOCK
+        PTR --> SEL
+        LOCK --> MUX
+    end
+
+    REQ --> SEL
+    READY --> CTRL
+    MUX --> GRANT
+
+    classDef comb fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef reg fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef ctrl fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class SEL,MUX comb
+    class PTR,LOCK reg
+    class CTRL ctrl
 ```
 
 ## Current Implementation
