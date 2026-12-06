@@ -1,0 +1,19 @@
+# Simulation artifacts
+arbiter_sim
+*.vvp
+*.vcd
+*.fst
+
+# Simulation logs
+*.log
+
+# Build artifacts
+build/
+obj_dir/
+
+# Python cache
+__pycache__/
+
+# Operating system files
+.DS_Store
+Thumbs.db
