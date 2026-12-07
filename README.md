@@ -50,6 +50,25 @@ The project focuses on RTL design, functional verification, logic synthesis and 
 - Linux
 - Git
 
+
+## Logic Synthesis
+
+The round-robin arbiter was synthesized using Yosys
+and optimized using ABC.
+
+| Metric | Before ABC | After ABC |
+|---|---:|---:|
+| Logic cells | 169 | 83 |
+| Multiplexers | 91 | 12 |
+| Flip-flops | 7 | 7 |
+
+The optimization reduced the generic cell count by 50.9%.
+
+### Synthesized Gate-Level Schematic
+
+![Gate-Level Schematic](docs/images/arbiter_synthesized.svg)
+
+
 ## Project Roadmap
 
 - [x] Round-robin arbiter RTL design
