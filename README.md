@@ -69,6 +69,23 @@ The optimization reduced the generic cell count by 50.9%.
 ![Gate-Level Schematic](docs/images/arbiter_synthesized.svg)
 
 
+## Gate-Level Simulation (GLS)
+
+Post-synthesis functional verification was performed
+using Icarus Verilog and Yosys generic cell models.
+
+- Reusable RTL and gate-level verification testbench.
+- 100,000 randomized gate-level simulation cycles.
+- 100/100 regression tests passed.
+- All functional and assertion checks passed.
+- 100% request and pointer coverage (seed 42).
+- Automated gate-level regression using Bash.
+- Zero-delay functional simulation.
+
+![GLS](https://img.shields.io/badge/GLS-100%2F100_Passed-brightgreen)
+
+
+
 ## Project Roadmap
 
 - [x] Round-robin arbiter RTL design

@@ -10,15 +10,19 @@ module tb_round_robin_arbiter;
     logic ready;
     logic [NUM_PORTS-1:0] grant;
 
-    round_robin_arbiter #(
-        .NUM_PORTS(NUM_PORTS)
-    ) dut (
-        .clk(clk),
-        .rst_n(rst_n),
-        .req(req),
-        .ready(ready),
-        .grant(grant)
-    );
+    `ifdef GLS
+        round_robin_arbiter dut (
+    `else
+        round_robin_arbiter #(
+            .NUM_PORTS(NUM_PORTS)
+        ) dut (
+    `endif
+            .clk(clk),
+            .rst_n(rst_n),
+            .req(req),
+            .ready(ready),
+            .grant(grant)
+        );
 
     task reset_dut;
         rst_n = 1'b0;
