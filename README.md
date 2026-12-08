@@ -84,6 +84,68 @@ using Icarus Verilog and Yosys generic cell models.
 
 ![GLS](https://img.shields.io/badge/GLS-100%2F100_Passed-brightgreen)
 
+## Physical Design – RTL to GDSII
+
+The round-robin arbiter was implemented using the **OpenLane 2 ASIC design flow** and the **SkyWater SKY130 (130nm) technology**, targeting a clock frequency of **100 MHz**.
+
+The physical design flow included:
+
+- Technology Mapping
+- Floorplanning
+- Power Distribution Network (PDN)
+- Standard Cell Placement
+- Clock Tree Synthesis (CTS)
+- Global and Detailed Routing
+- Parasitic Extraction
+- Static Timing Analysis (STA)
+- Design Rule Checking (DRC)
+- Layout Versus Schematic (LVS)
+- GDSII Generation
+
+### Full Physical Layout
+
+![Full Physical Layout](docs/images/arbiter_layout.png)
+
+The complete physical layout of the round-robin arbiter, visualized using KLayout. The layout includes standard cells, clock distribution, power distribution, and metal interconnects.
+
+**Die dimensions:** 56.235 × 66.955 µm.
+
+### Detailed Physical Layout
+
+![Detailed Physical Layout](docs/images/arbiter_layout_zoom.png)
+
+A magnified view of the physical implementation, highlighting:
+
+- Standard cell placement and cell boundaries.
+- Horizontal and vertical metal routing.
+- Inter-layer connections (vias).
+- Physical interconnections between logic cells.
+- A 1 µm scale bar illustrating the physical dimensions.
+
+### Physical Design Results
+
+| Metric                  |         Result |
+| ----------------------- | -------------: |
+| Technology              | SKY130 – 130nm |
+| Target Clock Frequency  |        100 MHz |
+| Die Area                |   3,765.21 µm² |
+| Core Utilization        |         48.98% |
+| Standard Cell Count     |            124 |
+| Estimated Total Power   |       0.476 mW |
+| Worst Setup Slack       |      +1.142 ns |
+| Worst Hold Slack        |      +0.146 ns |
+| Setup Violations        |              0 |
+| Hold Violations         |              0 |
+| DRC Violations          |              0 |
+| LVS Errors              |              0 |
+| Antenna Violations      |              0 |
+| Maximum Slew Violations |              3 |
+
+### Implementation Status
+
+The initial RTL-to-GDSII flow completed successfully, with clean DRC and LVS results and no reported setup or hold violations.
+
+Further work will focus on resolving maximum slew violations, validating timing constraints, and optimizing Power, Performance, and Area (PPA).
 
 
 ## Project Roadmap
@@ -92,8 +154,8 @@ using Icarus Verilog and Yosys generic cell models.
 - [x] Arbiter functional verification
 - [x] Assertions and functional coverage
 - [x] Multiple-seed regression testing
-- [ ] Arbiter logic synthesis
-- [ ] Arbiter physical implementation
+- [x] Arbiter logic synthesis
+- [x] Arbiter physical implementation
 - [ ] Input FIFO integration
 - [ ] Destination decoder
 - [ ] Crossbar implementation

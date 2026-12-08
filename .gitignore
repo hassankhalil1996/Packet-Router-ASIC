@@ -17,3 +17,6 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# OpenLane generated runs
+physical/**/runs/
